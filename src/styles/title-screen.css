@@ -1,0 +1,399 @@
+.title-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #07080d;
+  color: #f4f4f8;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.6s;
+}
+
+.title-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.02);
+}
+
+/* Main Hero Container */
+.hero-showcase {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: clamp(540px, 79vh, 840px);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(2rem, 5vh, 4rem) clamp(1.5rem, 4.5vw, 4.5rem) clamp(2.25rem, 5vh, 3.75rem);
+  background: #07080d;
+  overflow: hidden;
+}
+
+/* Desktop 16:9 Poster Framing: shifted slightly rightward so Hero silhouette & Gate stay uncovered */
+.hero-poster-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: clamp(0px, 14vw, 240px);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-poster-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 52% 24%;
+  animation: poster-settle 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Layered charcoal & violet scrims for crisp text readability without muddying the Gate */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #07080d 0%,
+      rgba(7, 8, 13, 0.94) 10%,
+      rgba(7, 8, 13, 0.72) 24%,
+      rgba(7, 8, 13, 0.24) 44%,
+      rgba(7, 8, 13, 0.08) 72%,
+      rgba(7, 8, 13, 0.45) 100%
+    ),
+    linear-gradient(
+      to top,
+      #07080d 0%,
+      rgba(7, 8, 13, 0.76) 14%,
+      rgba(7, 8, 13, 0.14) 36%,
+      rgba(7, 8, 13, 0.28) 100%
+    );
+}
+
+.hero-aura-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 52% at 62% 38%, rgba(147, 51, 234, 0.14), transparent 72%),
+    radial-gradient(ellipse 35% 30% at 14% 88%, rgba(59, 130, 246, 0.1), transparent 70%);
+}
+
+/* Left-column copy sits over dark charcoal gutter + left storm edge, leaving Hero & Gate clear */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: min(540px, 46vw);
+  animation: hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  font-size: clamp(0.68rem, 0.82vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 0.85rem;
+  text-shadow: 0 2px 12px rgba(5, 7, 17, 0.9);
+}
+
+.hero-kicker__pip {
+  width: 6px;
+  height: 6px;
+  background: #60a5fa;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.9);
+  flex-shrink: 0;
+}
+
+.hero-sep {
+  color: rgba(192, 132, 252, 0.55);
+}
+
+.game-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.3vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #e0e7ff 54%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.95))
+    drop-shadow(0 0 22px rgba(147, 51, 234, 0.32));
+  margin-bottom: 0.85rem;
+}
+
+.hero-quote {
+  font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #e9d5ff;
+  border-left: 2px solid rgba(192, 132, 252, 0.72);
+  padding-left: 0.85rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.hero-description {
+  font-size: clamp(0.88rem, 1vw, 0.98rem);
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-width: 48ch;
+  margin-bottom: 1.65rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.hero-content .title-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.85rem;
+}
+
+.start-button,
+.library-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.82rem 1.45rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease,
+    background 0.2s ease, color 0.2s ease;
+}
+
+/* Primary Orange Action Accent */
+.start-button {
+  border: 1px solid rgba(251, 146, 60, 0.85);
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #0b0907;
+  box-shadow:
+    0 6px 24px rgba(249, 115, 22, 0.36),
+    inset 0 1px 0 rgba(255, 237, 213, 0.45);
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  box-shadow:
+    0 10px 30px rgba(249, 115, 22, 0.55),
+    0 0 16px rgba(192, 132, 252, 0.28);
+}
+
+.start-button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Secondary Charcoal + Violet System Button */
+.library-button {
+  border: 1px solid rgba(192, 132, 252, 0.48);
+  background: rgba(15, 17, 27, 0.88);
+  color: #e9d5ff;
+  box-shadow: inset 0 0 14px rgba(147, 51, 234, 0.14);
+}
+
+.library-button:hover {
+  transform: translateY(-2px);
+  border-color: #c084fc;
+  background: rgba(34, 24, 56, 0.92);
+  color: #ffffff;
+  box-shadow: 0 6px 22px rgba(147, 51, 234, 0.36);
+}
+
+.library-button.is-added {
+  border-color: rgba(96, 165, 250, 0.75);
+  background: rgba(18, 28, 48, 0.9);
+  color: #bfdbfe;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.28);
+}
+
+.start-button:focus-visible,
+.library-button:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* Five Code-Fragment Preview Cards Strip */
+.fragments-strip {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #07080d 0%, #0b0d14 100%);
+  border-top: 1px solid rgba(96, 165, 250, 0.2);
+  padding: 1rem clamp(1.25rem, 4.5vw, 4.5rem) 1.35rem;
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.fragments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.fragment-card {
+  position: relative;
+  padding: 0.85rem 0.95rem;
+  background: rgba(14, 17, 27, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-top: 2px solid rgba(96, 165, 250, 0.45);
+  border-radius: 3px;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.fragment-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(192, 132, 252, 0.52);
+  border-top-color: #c084fc;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(147, 51, 234, 0.18);
+}
+
+.fragment-card__index {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #60a5fa;
+  margin-bottom: 0.25rem;
+}
+
+.fragment-card__name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f1f5f9;
+  margin-bottom: 0.2rem;
+}
+
+.fragment-card__tag {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: #94a3b8;
+}
+
+/* Tablet Layout: uncropped 16:9 poster stage above crisp charcoal copy so Hero & Gate stay clear */
+@media (max-width: 1023px) {
+  .hero-showcase {
+    flex-direction: column;
+    align-items: stretch;
+    flex: 0 0 auto;
+    min-height: auto;
+    padding: 0 0 2rem;
+  }
+
+  .hero-poster-wrap {
+    position: relative;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero-poster-img {
+    object-position: 48% 24%;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      to top,
+      #07080d 0%,
+      rgba(7, 8, 13, 0.42) 22%,
+      transparent 55%
+    );
+  }
+
+  .hero-content {
+    max-width: 660px;
+    padding: 0.5rem 2rem 0;
+  }
+
+  .fragments-strip {
+    padding: 1.1rem 2rem 1.5rem;
+  }
+
+  .fragments-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile Layout: stacked 16:9 poster + full-width buttons + 1-col fragment cards */
+@media (max-width: 639px) {
+  .hero-showcase {
+    padding: 0 0 1.65rem;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding: 0.5rem 1.25rem 0;
+  }
+
+  .hero-kicker {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    gap: 0.25rem 0.4rem;
+  }
+
+  .hero-content .title-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fragments-strip {
+    padding: 1rem 1.25rem 1.5rem;
+  }
+
+  .fragments-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes poster-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-poster-img,
+  .hero-content,
+  .fragments-strip {
+    animation: none;
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE LAST SYSTEM — Monster Animation Compatibility Test</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #070a14;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        color: #e2e8f0;
+      }
+      #preview-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .hud {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        max-width: 440px;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: rgba(10, 14, 28, 0.88);
+        border: 1px solid rgba(168, 85, 247, 0.45);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        color: #c084fc;
+      }
+      #status {
+        margin: 0 0 10px;
+        font-size: 13px;
+        color: #93c5fd;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      button {
+        padding: 6px 10px;
+        border: 1px solid rgba(96, 165, 250, 0.45);
+        border-radius: 6px;
+        background: rgba(30, 41, 59, 0.85);
+        color: #f8fafc;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      pre {
+        margin: 0;
+        max-height: 240px;
+        overflow: auto;
+        font-size: 11px;
+        color: #cbd5e1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="preview-canvas"></canvas>
+    <div class="hud">
+      <h1>MONSTER RETARGET COMPATIBILITY TEST</h1>
+      <p id="status">Initializing...</p>
+      <div class="controls">
+        <button id="btn-idle" type="button">IDLE</button>
+        <button id="btn-chase" type="button">CHASE</button>
+        <button id="btn-attack" type="button">ATTACK</button>
+        <button id="btn-hit" type="button">HIT</button>
+        <button id="btn-dead" type="button">DEAD</button>
+      </div>
+      <pre id="diagnostics"></pre>
+    </div>
+    <script type="module" src="/src/test/testMonsters.js"></script>
+  </body>
+</html>

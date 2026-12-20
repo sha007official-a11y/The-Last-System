@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mission 5 Rigged & Animated Monster Preview</title>
+  <style>
+    body { margin: 0; background: #10121a; color: #e8ecf4; font-family: system-ui, sans-serif; overflow: hidden; }
+    #hud {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+    }
+    .panel {
+      background: rgba(12, 14, 22, 0.88); border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.45;
+      pointer-events: auto; max-width: 580px;
+    }
+    button {
+      background: #2f244f; color: #fff; border: 1px solid #8a72ff; border-radius: 4px;
+      padding: 4px 9px; cursor: pointer; margin: 2px; font-size: 12px;
+    }
+    button.active { background: #9333ea; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div class="panel" id="info">Initializing...</div>
+    <div class="panel">
+      <div id="model-btns"></div>
+      <div id="anim-btns" style="margin-top:6px;"></div>
+    </div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+    const MODELS = [
+      { id: 'goblin_raider', label: 'Goblin Raider', url: '/assets/monsters/mission5/Goblin_Raider.glb' },
+      { id: 'orc_ravager', label: 'Orc Ravager', url: '/assets/monsters/mission5/Orc_Ravager.glb' },
+      { id: 'crimson_hornlord', label: 'Crimson Hornlord', url: '/assets/monsters/mission5/Crimson_Hornlord.glb' },
+      { id: 'bloodhorn_tyrant', label: 'Bloodhorn Tyrant', url: '/assets/monsters/mission5/Bloodhorn_Tyrant.glb' },
+      { id: 'ember_king', label: 'Ember Demon King', url: '/assets/monsters/mission5/Ember_Demon_King.glb' },
+    ];
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.3;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x161925);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(1.8, 1.45, 3.6);
+    camera.lookAt(0, 1.0, 0);
+
+    scene.add(new THREE.HemisphereLight(0xe0e8ff, 0x3b2c44, 1.5));
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.4);
+    keyLight.position.set(3, 5, 4);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xa855f7, 1.8);
+    rimLight.position.set(-3.5, 3, -3.5);
+    scene.add(rimLight);
+
+    scene.add(new THREE.GridHelper(8, 16, 0x9333ea, 0x2f354a));
+
+    const loader = new GLTFLoader();
+    const infoEl = document.getElementById('info');
+    const modelBtnsEl = document.getElementById('model-btns');
+    const animBtnsEl = document.getElementById('anim-btns');
+
+    let currentRoot = null;
+    let currentMixer = null;
+    let currentActions = {};
+    let currentActionName = null;
+    let skeletonHelper = null;
+
+    function clearCurrent() {
+      if (currentMixer) {
+        currentMixer.stopAllAction();
+        currentMixer = null;
+      }
+      if (skeletonHelper) {
+        scene.remove(skeletonHelper);
+        skeletonHelper.dispose();
+        skeletonHelper = null;
+      }
+      if (currentRoot) {
+        scene.remove(currentRoot);
+        currentRoot = null;
+      }
+      currentActions = {};
+      currentActionName = null;
+    }
+
+    function playClip(name, tNorm = null) {
+      if (!currentActions[name]) return;
+      for (const [k, act] of Object.entries(currentActions)) {
+        if (k !== name) act.stop();
+      }
+      const act = currentActions[name];
+      act.reset();
+      act.setLoop(THREE.LoopRepeat, Infinity);
+      act.play();
+      if (tNorm !== null) {
+        currentMixer.update(act.getClip().duration * tNorm);
+      }
+      currentActionName = name;
+      document.querySelectorAll('#anim-btns button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.clip === name);
+      });
+    }
+
+    async function loadModel(idx, initialClip = 'Idle', freezeTime = null) {
+      const m = MODELS[idx];
+      clearCurrent();
+      infoEl.innerHTML = `Loading ${m.label}...`;
+      document.querySelectorAll('#model-btns button').forEach((b, i) => b.classList.toggle('active', i === idx));
+
+      const gltf = await loader.loadAsync(m.url);
+      const root = gltf.scene;
+      scene.add(root);
+      currentRoot = root;
+
+      let tris = 0;
+      let skinnedCount = 0;
+      let boneCount = 0;
+      root.traverse((obj) => {
+        if (obj.isSkinnedMesh) {
+          skinnedCount++;
+          boneCount = obj.skeleton?.bones?.length || 0;
+        }
+        if (obj.isMesh && obj.geometry) {
+          tris += obj.geometry.index ? obj.geometry.index.count / 3 : obj.geometry.attributes.position.count / 3;
+        }
+      });
+
+      skeletonHelper = new THREE.SkeletonHelper(root);
+      skeletonHelper.visible = new URLSearchParams(window.location.search).get('skel') === '1';
+      scene.add(skeletonHelper);
+
+      currentMixer = new THREE.AnimationMixer(root);
+      animBtnsEl.innerHTML = '';
+      for (const clip of gltf.animations) {
+        const act = currentMixer.clipAction(clip);
+        currentActions[clip.name] = act;
+        const b = document.createElement('button');
+        b.textContent = clip.name;
+        b.dataset.clip = clip.name;
+        b.onclick = () => playClip(clip.name);
+        animBtnsEl.appendChild(b);
+      }
+
+      const targetClip = currentActions[initialClip] ? initialClip : gltf.animations[0]?.name;
+      if (targetClip) playClip(targetClip, freezeTime);
+
+      const box = new THREE.Box3().setFromObject(root);
+      infoEl.innerHTML =
+        `<strong>${m.label}</strong> (READY)<br>` +
+        `Tris: <b>${Math.round(tris).toLocaleString()}</b> | SkinnedMeshes: ${skinnedCount} | Bones: ${boneCount}<br>` +
+        `Clips (${gltf.animations.length}): ${gltf.animations.map((c) => c.name).join(', ')}<br>` +
+        `Bounds Y: [${box.min.y.toFixed(2)}, ${box.max.y.toFixed(2)}]`;
+      window.__M5_ANIM_PREVIEW = {
+        status: 'READY',
+        id: m.id,
+        tris: Math.round(tris),
+        boneCount,
+        clips: gltf.animations.map((c) => c.name),
+        setClip: playClip,
+        loadModel,
+      };
+    }
+
+    MODELS.forEach((m, idx) => {
+      const b = document.createElement('button');
+      b.textContent = m.label;
+      b.onclick = () => loadModel(idx);
+      modelBtnsEl.appendChild(b);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const startIdx = Math.max(0, Math.min(MODELS.length - 1, Number(params.get('i') || 0)));
+    const startClip = params.get('clip') || 'Idle';
+    const freeze = params.has('freeze') ? Number(params.get('freeze')) : null;
+    loadModel(startIdx, startClip, freeze);
+
+    let last = performance.now();
+    function animate() {
+      requestAnimationFrame(animate);
+      const now = performance.now();
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (currentMixer && !params.has('freeze')) {
+        currentMixer.update(dt);
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

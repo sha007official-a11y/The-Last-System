@@ -1,0 +1,28 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+
+# Local backups, Windows release package & scratch files
+backups/
+release/
+scratch/
+*.tmp
+
+# Large runtime 3D assets (hosted on Cloudflare R2) & raw source assets
+public/assets/
+assets-source/
+docs/visual-references/
+
+# Local team database & runtime data (production starts fresh)
+server/data/
+
+# Vercel local project link & environment files (keep safe *.example templates)
+.vercel/
+.env*
+!.env*.example
+!server/.env.production.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,10 @@
+# Exclude large 3D runtime assets from Vercel deployment uploads when served via Cloudflare R2.
+# Rename to .vercelignore ONLY when deploying the public web frontend with R2 active.
+public/assets/
+assets-source/
+backups/
+release/
+scratch/
+server/data/
+docs/
+test-*.html

@@ -1,0 +1,259 @@
+/* Team-Name-Only Entry Screen & Saved Progress Summary – Dark Fantasy Theme */
+.team-login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(147, 51, 234, 0.24), transparent 45%),
+    radial-gradient(circle at 78% 82%, rgba(56, 189, 248, 0.16), transparent 46%),
+    linear-gradient(155deg, rgba(6, 7, 15, 0.98) 0%, rgba(12, 10, 26, 0.97) 52%, rgba(5, 8, 16, 0.99) 100%);
+  transition: opacity 0.28s ease;
+}
+
+.team-login-screen.is-hidden,
+.team-login-screen[hidden] {
+  display: none;
+}
+
+.team-login-card {
+  position: relative;
+  width: min(490px, 100%);
+  padding: 36px 34px 32px;
+  border-radius: 6px;
+  background: rgba(11, 14, 26, 0.95);
+  border: 1px solid rgba(168, 85, 247, 0.42);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.72),
+    0 0 38px rgba(124, 58, 237, 0.16);
+}
+
+.team-login-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c084fc;
+}
+
+.team-login-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #f8fafc;
+}
+
+.team-login-subtitle {
+  margin: 0 0 22px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.team-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.team-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.team-login-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.team-login-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 4px;
+  background: rgba(6, 9, 20, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #f8fafc;
+  font-size: 0.98rem;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.team-login-input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+.team-login-help {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+.team-login-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: rgba(220, 38, 38, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.team-login-submit {
+  margin-top: 4px;
+  padding: 13px 18px;
+  border: 1px solid rgba(192, 132, 252, 0.65);
+  border-radius: 4px;
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  color: #f8fafc;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.team-login-submit:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.team-login-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.team-resume-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.team-secondary-btn {
+  padding: 10px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.team-secondary-btn:hover {
+  border-color: rgba(192, 132, 252, 0.5);
+  color: #f8fafc;
+}
+
+/* Own-team Saved Progress Summary */
+.team-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.team-summary-grid > div {
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.ts-k {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+.ts-v {
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.team-session-box {
+  padding: 12px;
+  border-radius: 4px;
+  background: rgba(6, 9, 20, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+.team-session-box__title {
+  margin-bottom: 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #7dd3fc;
+}
+.team-session-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+.team-session-row strong {
+  color: #f1f5f9;
+  text-align: right;
+}
+
+/* Mission Select Team Badge */
+.mission-team-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(168, 85, 247, 0.42);
+  color: #e9d5ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mission-team-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+}
+
+/* Own Team Progress Modal (accessible from Mission Select) */
+.team-progress-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 5, 12, 0.82);
+}
+.team-progress-modal[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 520px) {
+  .team-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

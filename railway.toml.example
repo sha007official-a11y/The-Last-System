@@ -1,0 +1,13 @@
+# Railway backend service configuration template (rename to railway.toml ONLY when ready to deploy)
+# Mount a Railway Persistent Volume at /data and set TEAMS_DB_PATH=/data/teams-db.json.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/api/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
+numReplicas = 1

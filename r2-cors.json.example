@@ -1,0 +1,21 @@
+[
+  {
+    "AllowedOrigins": [
+      "https://REPLACE_WITH_VERCEL_PRODUCTION_DOMAIN"
+    ],
+    "AllowedMethods": [
+      "GET",
+      "HEAD"
+    ],
+    "AllowedHeaders": [
+      "Range",
+      "Content-Type"
+    ],
+    "ExposeHeaders": [
+      "Content-Length",
+      "Content-Range",
+      "ETag"
+    ],
+    "MaxAgeSeconds": 86400
+  }
+]

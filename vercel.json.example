@@ -1,0 +1,42 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://REPLACE_WITH_RAILWAY_BACKEND_DOMAIN/api/:path*"
+    },
+    {
+      "source": "/assets/:folder(characters|city-megakit|dungeon|environment|images|monsters|nature|rpg-items|scifi-essentials|ultimate-scifi|vehicles)/:path*",
+      "destination": "https://REPLACE_WITH_CLOUDFLARE_R2_PUBLIC_DOMAIN/assets/:folder/:path*"
+    },
+    {
+      "source": "/((?!api/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
+    }
+  ]
+}

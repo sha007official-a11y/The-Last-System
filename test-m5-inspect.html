@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mission 5 Candidate Visual Inspector</title>
+  <style>
+    body { margin: 0; background: #14161f; color: #e8ecf4; font-family: system-ui, sans-serif; overflow: hidden; }
+    #hud {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+    }
+    .panel {
+      background: rgba(12, 14, 22, 0.85); border: 1px solid rgba(140, 120, 255, 0.45);
+      border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.45;
+      pointer-events: auto; max-width: 560px;
+    }
+    button {
+      background: #362d66; color: #fff; border: 1px solid #8a72ff; border-radius: 4px;
+      padding: 4px 10px; cursor: pointer; margin: 2px; font-size: 12px;
+    }
+    button.active { background: #7b4dff; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div class="panel" id="info">Loading...</div>
+    <div class="panel" id="buttons"></div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+    const CANDIDATES = [
+      { id: 'krovath', label: '01 Krovath (Bloodhorn Tyrant)', url: '/assets-source/mission5-raw/krovath__the_bloodhorn_tyrant.glb' },
+      { id: 'demon_lord', label: '02 Demon Lord (Ember-Cracked)', url: '/assets-source/mission5-raw/demon_lord__ember-cracked_corrupted_armor.glb' },
+      { id: 'razghul', label: '03 Razghul (Crimson Hornlord)', url: '/assets-source/mission5-raw/razghul__the_crimson_hornlord.glb' },
+      { id: 'thragmor', label: '04 Thragmor (Ironfang Berserker)', url: '/assets-source/mission5-raw/thragmor/scene.gltf' },
+      { id: 'monster_orc', label: '05 Monster Orc', url: '/assets-source/mission5-raw/monster_orc.glb' },
+      { id: 'nyxarion', label: '06 Nyxarion Nemesis (Violet Eclipse)', url: '/assets-source/mission5-raw/nyxarion_nemesis__the_violet_eclipse.glb' },
+      { id: 'void_nemesis', label: '07 Void Nemesis (Abyssal Angel)', url: '/assets-source/mission5-raw/void-nemesis/source/VOID_NEMESIS.glb' },
+      { id: 'shadow_sorcerer', label: '08 Shadow Sorcerer', url: '/assets-source/mission5-raw/shadow_sorcerer.glb' },
+      { id: 'gorethrax', label: '09 Gorethrax (3-Headed Hound)', url: '/assets-source/mission5-raw/gorethrax__the_infernal_three-_headed_hound.glb' },
+      { id: 'dragon_nemesis', label: '10 Dragon Nemesis (Infernal Wyrm)', url: '/assets-source/mission5-raw/dragon_nemesis__the_infernal_wyrm.glb' },
+      { id: 'ultra_goblin', label: '11 Ultra Realistic Goblin', url: '/assets-source/mission5-raw/ultra_realistic_goblin.glb' },
+      { id: 'goblin', label: '12 Goblin (718k)', url: '/assets-source/mission5-raw/goblin/source/model.glb' },
+    ];
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1b1e2b);
+
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 1.4, 5.4);
+    camera.lookAt(0, 1.0, 0);
+
+    scene.add(new THREE.HemisphereLight(0xdbe8ff, 0x3b2c44, 1.4));
+    const dir1 = new THREE.DirectionalLight(0xfff1dc, 2.2);
+    dir1.position.set(3, 5, 4);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0x9b7aff, 1.4);
+    dir2.position.set(-4, 3, -3);
+    scene.add(dir2);
+
+    const grid = new THREE.GridHelper(10, 10, 0x6c5ce7, 0x343a4f);
+    scene.add(grid);
+
+    const stage = new THREE.Group();
+    scene.add(stage);
+
+    const loader = new GLTFLoader();
+    const infoEl = document.getElementById('info');
+    const btnsEl = document.getElementById('buttons');
+
+    function disposeStage() {
+      const seenGeo = new Set();
+      const seenMat = new Set();
+      const seenTex = new Set();
+      stage.traverse((obj) => {
+        if (obj.geometry && !seenGeo.has(obj.geometry)) {
+          seenGeo.add(obj.geometry);
+          obj.geometry.dispose();
+        }
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const m of mats) {
+            if (seenMat.has(m)) continue;
+            seenMat.add(m);
+            for (const k of Object.keys(m)) {
+              const v = m[k];
+              if (v && v.isTexture && !seenTex.has(v)) {
+                seenTex.add(v);
+                v.dispose();
+              }
+            }
+            m.dispose();
+          }
+        }
+      });
+      stage.clear();
+    }
+
+    async function loadCandidate(index) {
+      const c = CANDIDATES[index];
+      infoEl.innerHTML = `<strong>Loading ${c.label}...</strong>`;
+      document.querySelectorAll('#buttons button').forEach((b, idx) => {
+        b.classList.toggle('active', idx === index);
+      });
+      disposeStage();
+
+      const t0 = performance.now();
+      try {
+        const gltf = await loader.loadAsync(c.url);
+        const root = gltf.scene;
+        root.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(root);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const targetH = 2.0;
+        const scale = targetH / Math.max(size.y, 0.001);
+
+        let tris = 0;
+        let meshCount = 0;
+        const texInfo = [];
+        const seenTex = new Set();
+        root.traverse((obj) => {
+          if (obj.isMesh) {
+            meshCount++;
+            const g = obj.geometry;
+            tris += g.index ? g.index.count / 3 : (g.attributes.position?.count || 0) / 3;
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            for (const m of mats) {
+              if (!m) continue;
+              for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
+                const t = m[k];
+                if (t && t.image && !seenTex.has(t)) {
+                  seenTex.add(t);
+                  texInfo.push(`${k}:${t.image.width}x${t.image.height}`);
+                }
+              }
+            }
+          }
+        });
+
+        const views = [
+          { x: -1.7, ry: 0, label: 'FRONT' },
+          { x: 0.0, ry: -Math.PI / 2, label: 'SIDE' },
+          { x: 1.7, ry: Math.PI, label: 'BACK' },
+        ];
+        for (const v of views) {
+          const holder = new THREE.Group();
+          const clone = root.clone(true);
+          clone.scale.setScalar(scale);
+          clone.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+          holder.add(clone);
+          holder.position.set(v.x, 0, 0);
+          holder.rotation.y = v.ry;
+          stage.add(holder);
+        }
+
+        const ms = Math.round(performance.now() - t0);
+        infoEl.innerHTML =
+          `<strong>${c.label}</strong> (status: READY in ${ms}ms)<br>` +
+          `Tris: <b>${Math.round(tris).toLocaleString()}</b> | Meshes: ${meshCount} | Skins: ${gltf.scenes?.length ? '0' : '0'} | Anims: ${gltf.animations.length}<br>` +
+          `Raw size (X×Y×Z): ${size.x.toFixed(2)} × ${size.y.toFixed(2)} × ${size.z.toFixed(2)} | Ratio W/H: ${(size.x / size.y).toFixed(2)}<br>` +
+          `Textures: ${texInfo.join(', ') || 'none'}`;
+        window.__INSPECT_STATUS = { status: 'READY', id: c.id, tris: Math.round(tris), ratio: +(size.x / size.y).toFixed(2), texInfo };
+      } catch (err) {
+        infoEl.innerHTML = `<strong>${c.label}</strong><br><span style="color:#ff6b6b">ERROR: ${err.message}</span>`;
+        window.__INSPECT_STATUS = { status: 'ERROR', id: c.id, error: err.message };
+      }
+    }
+
+    CANDIDATES.forEach((c, idx) => {
+      const btn = document.createElement('button');
+      btn.textContent = c.id;
+      btn.onclick = () => loadCandidate(idx);
+      btnsEl.appendChild(btn);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const startIdx = Math.max(0, Math.min(CANDIDATES.length - 1, Number(params.get('i') || 0)));
+    loadCandidate(startIdx);
+
+    window.loadCandidateByIndex = loadCandidate;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

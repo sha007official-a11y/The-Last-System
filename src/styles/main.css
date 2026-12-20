@@ -1,0 +1,66 @@
+:root {
+  --bg-void: #050711;
+  --bg-panel: rgba(10, 14, 30, 0.72);
+  --bg-panel-strong: rgba(8, 11, 24, 0.86);
+
+  --accent-blue: #3b82f6;
+  --accent-cyan: #60a5fa;
+  --accent-purple: #9333ea;
+  --accent-violet: #c084fc;
+
+  --text-primary: #eef2ff;
+  --text-secondary: #a5b4fc;
+  --text-muted: #7c89b8;
+
+  --border-arcane: rgba(139, 92, 246, 0.38);
+  --border-cyan: rgba(96, 165, 250, 0.45);
+
+  --font-display: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', Georgia, serif;
+  --font-ui: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --hud-padding: clamp(1rem, 2.2vw, 2.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cinematic-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, transparent 42%, rgba(4, 6, 16, 0.72) 100%),
+    linear-gradient(
+      to bottom,
+      rgba(5, 7, 17, 0.55) 0%,
+      transparent 16%,
+      transparent 84%,
+      rgba(5, 7, 17, 0.7) 100%
+    );
+}

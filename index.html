@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE LAST SYSTEM</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/title-screen.css" />
+    <link rel="stylesheet" href="/src/styles/mission-select.css" />
+    <link rel="stylesheet" href="/src/styles/hud.css" />
+    <link rel="stylesheet" href="/src/styles/evolution.css" />
+    <link rel="stylesheet" href="/src/styles/inventory.css" />
+    <link rel="stylesheet" href="/src/styles/story.css" />
+    <link rel="stylesheet" href="/src/styles/team-login.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Full-screen Three.js WebGL Canvas -->
+      <canvas id="game-canvas" aria-label="THE LAST SYSTEM 3D Viewport"></canvas>
+
+      <!-- Atmospheric Cinematic Vignette -->
+      <div class="cinematic-vignette" aria-hidden="true"></div>
+
+      <!-- Screen-projected Damage Numbers Layer -->
+      <div id="damage-layer" class="damage-layer" aria-hidden="true"></div>
+
+      <!-- Simple Team-Name-Only Entry Screen -->
+      <section
+        id="team-login-screen"
+        class="team-login-screen"
+        aria-label="Team Entry"
+        aria-hidden="false"
+      >
+        <div class="team-login-card" role="dialog" aria-modal="true" aria-labelledby="team-login-title">
+          <div id="team-entry-view">
+            <h1 id="team-login-title" class="team-login-title">THE LAST SYSTEM</h1>
+            <p class="team-login-subtitle">Enter Your Team Name</p>
+
+            <form id="team-login-form" class="team-login-form" novalidate>
+              <div class="team-login-field">
+                <label for="team-name-input" class="team-login-label">Team Name</label>
+                <input
+                  id="team-name-input"
+                  type="text"
+                  class="team-login-input"
+                  maxlength="32"
+                  autocomplete="organization"
+                  placeholder="Enter your team name"
+                  required
+                />
+                <p class="team-login-help">
+                  New teams start fresh automatically. Returning teams resume their saved progress.
+                </p>
+              </div>
+
+              <p id="team-login-error" class="team-login-error" role="alert" hidden></p>
+
+              <button id="team-login-submit-btn" type="submit" class="team-login-submit">
+                START GAME
+              </button>
+            </form>
+          </div>
+
+          <div id="team-resume-view" hidden>
+            <p class="team-login-eyebrow">SAVED PROGRESS FOUND</p>
+            <h2 class="team-login-title">WELCOME BACK</h2>
+            <p class="team-login-subtitle">Review your team&rsquo;s saved progress and previous session.</p>
+            <div id="team-resume-body"></div>
+            <div class="team-resume-actions">
+              <button id="team-resume-continue-btn" type="button" class="team-login-submit">
+                CONTINUE GAME
+              </button>
+              <button id="team-resume-switch-btn" type="button" class="team-secondary-btn">
+                USE DIFFERENT TEAM NAME
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Own-Team Saved Progress Modal (no global team list) -->
+      <section
+        id="team-progress-modal"
+        class="team-progress-modal"
+        aria-label="Team Saved Progress"
+        hidden
+      >
+        <div class="team-login-card" role="dialog" aria-modal="true" aria-labelledby="team-progress-title">
+          <p class="team-login-eyebrow">THE LAST SYSTEM // TEAM PROGRESS</p>
+          <h2 id="team-progress-title" class="team-login-title">SAVED PROGRESS</h2>
+          <div id="team-progress-body"></div>
+          <div class="team-resume-actions">
+            <button id="team-progress-close-btn" type="button" class="team-login-submit">
+              CLOSE
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dark Fantasy Anime Title Screen / Homepage -->
+      <section
+        id="title-screen"
+        class="title-screen"
+        aria-label="THE LAST SYSTEM Homepage"
+        aria-hidden="false"
+      >
+        <div class="hero-showcase">
+          <!-- Cinematic 16:9 Hero Poster Layer -->
+          <div class="hero-poster-wrap" aria-hidden="true">
+            <img
+              id="hero-poster-img"
+              src="/assets/images/hero-poster.jpg"
+              alt="THE LAST SYSTEM Hero facing monsters emerging from the violet Magic Gate"
+              class="hero-poster-img"
+              width="1024"
+              height="576"
+              decoding="async"
+            />
+            <div class="hero-scrim"></div>
+            <div class="hero-aura-glow"></div>
+          </div>
+
+          <!-- Editorial Hero Copy & Actions -->
+          <div class="hero-content">
+            <p class="hero-kicker">
+              <span class="hero-kicker__pip" aria-hidden="true"></span>
+              ACTION RPG <span class="hero-sep">|</span> DARK FANTASY <span class="hero-sep">|</span> CODING ADVENTURE
+            </p>
+
+            <h1 class="game-title" data-text="THE LAST SYSTEM">THE LAST SYSTEM</h1>
+
+            <blockquote class="hero-quote">
+              &ldquo;Five missions. Five code fragments. One final system.&rdquo;
+            </blockquote>
+
+            <p class="hero-description">
+              A mysterious Gate has appeared in the city. Monsters are invading, and humanity&rsquo;s
+              final hope lies in a forgotten system. Fight, explore, solve coding challenges and
+              uncover the truth behind the Gate.
+            </p>
+
+            <div class="title-actions">
+              <button id="start-game-btn" type="button" class="start-button">
+                <span class="start-button__label">ENTER THE STORY</span>
+              </button>
+              <button id="add-library-btn" type="button" class="library-button" aria-pressed="false">
+                <span id="add-library-label">ADD TO LIBRARY</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Four Code-Fragment Preview Cards -->
+        <section class="fragments-strip" aria-label="Four Code Fragments">
+          <div class="fragments-grid">
+            <article class="fragment-card">
+              <span class="fragment-card__index">01</span>
+              <h2 class="fragment-card__name">PLAYER DETAILS</h2>
+              <p class="fragment-card__tag">Voting Eligibility · If-Else</p>
+            </article>
+            <article class="fragment-card">
+              <span class="fragment-card__index">02</span>
+              <h2 class="fragment-card__name">MISSION VERIFICATION</h2>
+              <p class="fragment-card__tag">Multiplication Table · For Loop</p>
+            </article>
+            <article class="fragment-card">
+              <span class="fragment-card__index">03</span>
+              <h2 class="fragment-card__name">ENERGY CALCULATION</h2>
+              <p class="fragment-card__tag">Highest Score Finder · Lists</p>
+            </article>
+            <article class="fragment-card">
+              <span class="fragment-card__index">04</span>
+              <h2 class="fragment-card__name">PORTAL SHUTDOWN</h2>
+              <p class="fragment-card__tag">Missing Number · For Loop + List</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- Violet Portal Phase Transition & Mission Selection / Briefing Screens -->
+      <div id="phase-transition-fx" class="phase-transition-fx" aria-hidden="true"></div>
+
+      <section
+        id="mission-select-screen"
+        class="mission-screen"
+        aria-label="Mission Selection"
+        aria-hidden="true"
+      >
+        <div class="mission-ambient-bg" aria-hidden="true">
+          <div class="mission-ambient-aura mission-ambient-aura--left"></div>
+          <div class="mission-ambient-aura mission-ambient-aura--right"></div>
+          <div class="mission-ambient-ring"></div>
+          <div id="mission-ambient-particles" class="mission-ambient-particles"></div>
+        </div>
+
+        <!-- Five-Card Mission Selection View -->
+        <div id="mission-select-view" class="mission-view">
+          <header class="mission-topbar">
+            <div>
+              <p class="mission-topbar__eyebrow">THE LAST SYSTEM // MISSION DIRECTORY</p>
+              <h1 class="mission-topbar__title">SELECT MISSION</h1>
+            </div>
+            <div class="mission-topbar__actions">
+              <span id="missions-team-badge" class="mission-team-badge" hidden>
+                <span class="mission-team-badge__dot" aria-hidden="true"></span>
+                <span id="missions-team-name">TEAM</span>
+              </span>
+              <button id="missions-inventory-btn" type="button" class="mission-nav-btn mission-nav-btn--inv">
+                INVENTORY [I]
+              </button>
+              <button id="missions-evolution-btn" type="button" class="mission-nav-btn mission-nav-btn--evo">
+                EVOLUTION · LV. 01
+              </button>
+              <button id="missions-progress-btn" type="button" class="mission-nav-btn" hidden>
+                MY PROGRESS
+              </button>
+              <button id="missions-logout-btn" type="button" class="mission-nav-btn" hidden>
+                END SESSION
+              </button>
+              <button id="missions-back-home-btn" type="button" class="mission-nav-btn">
+                ← BACK TO HOME
+              </button>
+            </div>
+          </header>
+
+          <div id="mission-locked-notice" class="mission-locked-notice" role="status" aria-live="polite">
+            <span class="mission-locked-notice__tag">SYSTEM LOCK</span>
+            <span id="mission-locked-notice-text"></span>
+          </div>
+
+          <div id="missions-cards-grid" class="missions-cards-grid" role="list"></div>
+        </div>
+
+        <!-- Dedicated Cinematic Full-Bleed Mission Briefing View -->
+        <div id="mission-briefing-view" class="mission-view mission-view--briefing" hidden>
+          <article class="briefing-hero-stage" aria-labelledby="briefing-mission-title">
+            <div class="briefing-bg" aria-hidden="true">
+              <img
+                id="briefing-poster-img"
+                src="/assets/images/hero-poster.jpg"
+                alt="CITY UNDER ATTACK artwork"
+                class="briefing-poster-img"
+              />
+              <div class="briefing-scrim"></div>
+            </div>
+
+            <header class="briefing-hud-top">
+              <div class="briefing-status-cluster">
+                <p class="briefing-eyebrow">OPERATION BRIEFING</p>
+                <span id="briefing-mission-number" class="briefing-badge">MISSION 01 // AVAILABLE</span>
+              </div>
+              <button id="briefing-back-missions-btn" type="button" class="mission-nav-btn briefing-back-btn">
+                ← BACK TO MISSIONS
+              </button>
+            </header>
+
+            <div class="briefing-overlay-bottom">
+              <div class="briefing-identity">
+                <h1 id="briefing-mission-title" class="briefing-title">CITY UNDER ATTACK</h1>
+                <p id="briefing-story-text" class="briefing-story"></p>
+              </div>
+
+              <div class="briefing-tactical">
+                <div id="briefing-objectives-section" class="briefing-objectives">
+                  <h2 class="briefing-objectives-heading">MISSION OBJECTIVES</h2>
+                  <ol id="briefing-objectives-list" class="briefing-objectives-list"></ol>
+                </div>
+
+                <div class="briefing-actions">
+                  <button id="briefing-start-mission-btn" type="button" class="briefing-start-btn">
+                    START MISSION
+                  </button>
+                </div>
+
+                <div id="briefing-status-notice" class="briefing-status-notice" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- In-Game Minimal Action-RPG HUD -->
+      <aside
+        id="game-hud"
+        class="game-hud"
+        aria-label="Player Heads-Up Display"
+        aria-hidden="true"
+      >
+        <div class="hud-top">
+          <!-- Minimal Transparent Vitals: Level, HP Line, XP Line -->
+          <section class="hud-vitals-minimal" aria-label="Player Status">
+            <div class="hud-identity-row">
+              <div class="hud-level-inline">
+                <svg class="hud-icon hud-icon--level" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.5 19 6v6.2c0 4.5-3 8.1-7 9.3-4-1.2-7-4.8-7-9.3V6l7-3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M12 7.5v7M8.5 11h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span class="hud-level-prefix">LV</span>
+                <span id="hud-level" class="hud-level-value">01</span>
+              </div>
+
+              <span class="hud-meta-sep" aria-hidden="true">·</span>
+              <span id="hud-role-tag" class="hud-role-tag">MALE RANGER</span>
+              <span id="hud-stage-tag" class="hud-stage-tag">I</span>
+
+              <button id="hud-upgrades-btn" type="button" class="hud-upgrades-btn" title="Evolution Upgrades [U]">
+                <svg class="hud-icon hud-icon--upgrade" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l2.2 5.3L19.5 10l-5.3 2.2L12 17.5l-2.2-5.3L4.5 10l5.3-1.7L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                </svg>
+                <span id="hud-upgrades-label" class="hud-upgrades-key">[U]</span>
+              </button>
+              <button id="hud-inventory-btn" type="button" class="hud-inventory-btn" title="RPG Inventory & Equipment [I]">
+                <span>BAG</span>
+                <span>[I]</span>
+              </button>
+            </div>
+
+            <div class="hud-line-row">
+              <svg class="hud-icon hud-icon--heart" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20.2s-6.8-4.3-8.6-8.3C2.1 9 3.6 5.4 6.9 4.8c2-.4 3.9.5 5.1 2.2 1.2-1.7 3.1-2.6 5.1-2.2 3.3.6 4.8 4.2 3.5 7.1-1.8 4-8.6 8.3-8.6 8.3Z" fill="currentColor" />
+              </svg>
+              <div
+                class="hud-health-track"
+                role="progressbar"
+                aria-label="Player Health"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="100"
+              >
+                <div id="hud-health-fill" class="hud-health-fill"></div>
+              </div>
+              <span id="hud-health-text" class="hud-vitals__numbers">100 / 100</span>
+            </div>
+
+            <div class="hud-line-row hud-line-row--xp">
+              <svg class="hud-icon hud-icon--xp" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l2.3 5.7L20 11l-5.7 2.3L12 19l-2.3-5.7L4 11l5.7-2.3L12 3Z" fill="currentColor" />
+              </svg>
+              <div class="hud-xp-track" aria-label="Party Experience">
+                <div id="hud-xp-fill" class="hud-xp-fill"></div>
+              </div>
+              <span id="hud-xp-text" class="hud-vitals__numbers hud-vitals__numbers--xp">0 / 80 XP</span>
+            </div>
+          </section>
+
+          <div class="hud-center-stack">
+            <!-- Non-blocking Level-Up & Boss Floating Notices -->
+            <div id="hud-levelup-toast" class="hud-levelup-toast" aria-live="polite" hidden>
+              <span class="hud-levelup-toast__tag">LEVEL UP</span>
+              <strong id="hud-levelup-title" class="hud-levelup-toast__title">PARTY LEVEL 02</strong>
+              <span id="hud-levelup-sub" class="hud-levelup-toast__sub">+1 UPGRADE POINT · [U]</span>
+            </div>
+
+            <div id="hud-boss-banner" class="hud-boss-banner" aria-live="polite" hidden>
+              <span id="hud-boss-banner-tag" class="hud-boss-banner__tag">THREAT DETECTED</span>
+              <strong id="hud-boss-banner-title" class="hud-boss-banner__title">INVASION LEADER</strong>
+              <span id="hud-boss-banner-sub" class="hud-boss-banner__sub">ABYSSAL VANGUARD OVERLORD</span>
+            </div>
+
+            <!-- Minimal Boss Horizontal Health Line -->
+            <section id="hud-boss-card" class="hud-boss-minimal" aria-label="Boss Status" style="display: none;">
+              <div class="hud-boss-minimal__header">
+                <span id="hud-boss-name" class="hud-boss-minimal__name">INVASION LEADER</span>
+                <span id="hud-boss-sub" class="hud-boss-minimal__sub">ABYSSAL OVERLORD</span>
+                <span id="hud-boss-phase" class="hud-boss-minimal__phase">PHASE I</span>
+              </div>
+              <div class="hud-boss-track">
+                <div id="hud-boss-health-fill" class="hud-boss-fill"></div>
+              </div>
+              <div class="hud-boss-minimal__footer">
+                <span id="hud-boss-health-text" class="hud-boss-minimal__numbers">720 / 720</span>
+                <span id="hud-boss-attack" class="hud-boss-minimal__attack"></span>
+              </div>
+            </section>
+
+            <button id="hud-respawn-btn" type="button" class="hud-respawn-btn">
+              RECOVER [R]
+            </button>
+          </div>
+
+          <!-- Minimal Floating Mission Objective Text -->
+          <section class="hud-quest-minimal" aria-label="Quest Information">
+            <div class="hud-quest-minimal__header">
+              <span class="hud-quest-gem" aria-hidden="true"></span>
+              <span id="hud-quest-label" class="hud-quest-minimal__label">ACTIVE DIRECTIVE</span>
+            </div>
+            <h2 id="hud-quest-title" class="hud-quest-minimal__title">
+              Sanctuary Perimeter
+            </h2>
+            <p id="hud-quest-objective" class="hud-quest-minimal__objective">
+              Explore the city sector and inspect the Magic Gate.
+            </p>
+          </section>
+        </div>
+
+        <!-- World-Anchored Thin Enemy Health Line -->
+        <section id="hud-enemy-card" class="hud-enemy-floating" aria-label="Enemy Status" style="display: none;">
+          <div class="hud-enemy-floating__meta">
+            <span id="hud-enemy-name" class="hud-enemy-floating__name">--</span>
+            <span id="hud-enemy-state" class="hud-enemy-floating__state"></span>
+            <span id="hud-enemy-health-text" class="hud-enemy-floating__numbers">0 / 0</span>
+          </div>
+          <div class="hud-enemy-track">
+            <div id="hud-enemy-health-fill" class="hud-enemy-fill"></div>
+          </div>
+        </section>
+
+        <!-- Minimal Bottom Icons: Party Switch + Cooldown Ability Icons -->
+        <div class="hud-bottom">
+          <div id="hud-party-icons" class="hud-party-icons" aria-label="Party Characters">
+            <button
+              id="hud-party-btn-0"
+              type="button"
+              class="hud-char-icon is-active"
+              data-slot="0"
+              title="Male Ranger · Rusher [1]"
+            >
+              <svg class="hud-char-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4.2a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6Zm-5.8 14c0-3 2.6-5.2 5.8-5.2s5.8 2.2 5.8 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M7.5 6.8L12 3l4.5 3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="hud-key-micro">1</span>
+              <span class="hud-char-hp-line"><span id="hud-party-hp-0" class="hud-char-hp-fill"></span></span>
+            </button>
+
+            <button
+              id="hud-party-btn-1"
+              type="button"
+              class="hud-char-icon is-unavailable"
+              data-slot="1"
+              title="Female Ranger · Arcane Mage [2]"
+            >
+              <svg class="hud-char-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4.5a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4Zm-5.5 13.7c0-2.9 2.5-5 5.5-5s5.5 2.1 5.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                <circle cx="17.8" cy="6.4" r="1.4" fill="currentColor" />
+              </svg>
+              <span class="hud-key-micro">2</span>
+              <span class="hud-char-hp-line"><span id="hud-party-hp-1" class="hud-char-hp-fill"></span></span>
+            </button>
+          </div>
+
+          <div id="hud-ability-icons" class="hud-ability-icons" aria-label="Combat Controls">
+            <div id="hud-ability-primary" class="hud-ability-slot" data-ability="primary" title="Primary Attack (LMB)">
+              <span class="hud-ability-glyph"></span>
+              <span class="hud-ability-cd" aria-hidden="true"></span>
+              <span class="hud-key-micro">LMB</span>
+            </div>
+            <div id="hud-ability-skill1" class="hud-ability-slot" data-ability="skill1" title="Skill 1 (F)">
+              <span class="hud-ability-glyph"></span>
+              <span class="hud-ability-cd" aria-hidden="true"></span>
+              <span class="hud-key-micro">F</span>
+            </div>
+            <div id="hud-ability-skill2" class="hud-ability-slot" data-ability="skill2" title="Skill 2 (X)">
+              <span class="hud-ability-glyph"></span>
+              <span class="hud-ability-cd" aria-hidden="true"></span>
+              <span class="hud-key-micro">X</span>
+            </div>
+            <div id="hud-ability-skill3" class="hud-ability-slot" data-ability="skill3" title="Arcane Barrier (V)" style="display: none;">
+              <span class="hud-ability-glyph"></span>
+              <span class="hud-ability-cd" aria-hidden="true"></span>
+              <span class="hud-key-micro">V</span>
+            </div>
+            <div id="hud-ability-dodge" class="hud-ability-slot" data-ability="dodge" title="Dodge (Q)">
+              <span class="hud-ability-glyph"></span>
+              <span class="hud-ability-cd" aria-hidden="true"></span>
+              <span class="hud-key-micro">Q</span>
+            </div>
+          </div>
+
+          <span id="hud-controls-hint" class="hud-hint">
+            WASD · SHIFT · SPACE
+          </span>
+        </div>
+      </aside>
+
+      <!-- Character Evolution & Upgrade Screen -->
+      <section
+        id="evolution-screen"
+        class="evolution-screen"
+        aria-label="Character Evolution and Upgrades"
+        aria-hidden="true"
+      ></section>
+
+      <!-- RPG Inventory & Python Equipment Evolution Screen -->
+      <section
+        id="inventory-screen"
+        class="inventory-screen"
+        aria-label="RPG Inventory"
+        aria-hidden="true"
+      ></section>
+
+      <!-- Hybrid Story Cutscene & 2D Manga Overlay -->
+      <section
+        id="story-overlay"
+        class="story-overlay"
+        aria-label="Story Cutscene Overlay"
+        aria-hidden="true"
+      >
+        <div class="story-blackout" aria-hidden="true"></div>
+        <div class="story-letterbox story-letterbox--top" aria-hidden="true"></div>
+        <div class="story-letterbox story-letterbox--bottom" aria-hidden="true"></div>
+
+        <header class="story-topbar">
+          <span id="story-chapter-tag" class="story-chapter-tag">OPENING SEQUENCE</span>
+          <button id="story-skip-btn" type="button" class="story-skip-btn">SKIP INTRO</button>
+        </header>
+
+        <div id="story-center-intro" class="story-center-intro">
+          <p id="story-intro-narration" class="story-intro-narration"></p>
+          <p id="story-intro-subtext" class="story-intro-subtext"></p>
+        </div>
+
+        <div id="story-dialogue-wrap" class="story-dialogue-wrap">
+          <p id="story-narration-strip" class="story-narration-strip"></p>
+          <div id="story-dialogue-box" class="story-dialogue-box">
+            <div id="story-speaker" class="story-speaker"></div>
+            <div id="story-line" class="story-line"></div>
+          </div>
+          <div class="story-advance-row">
+            <button id="story-next-btn" type="button" class="story-next-btn">CONTINUE [ENTER]</button>
+          </div>
+        </div>
+
+        <div id="manga-stage" class="manga-stage">
+          <div id="manga-grid" class="manga-grid"></div>
+          <footer class="manga-footer">
+            <span class="manga-hint">PRESS ENTER / SPACE OR CLICK CONTINUE</span>
+            <button id="manga-next-btn" type="button" class="story-next-btn">NEXT PANEL [ENTER]</button>
+          </footer>
+        </div>
+
+        <div id="story-modal-wrap" class="story-modal-wrap">
+          <div id="story-modal-card" class="system-alert-card"></div>
+        </div>
+      </section>
+
+      <!-- Mission Story Intro Modal (e.g. Mission 2 Gate Discovery) -->
+      <section
+        id="mission-story-modal"
+        class="mission-story-modal"
+        aria-label="Mission Story Introduction"
+        hidden
+      >
+        <div class="mission-story-card">
+          <p id="mission-story-badge" class="mission-story-badge">MISSION 02 // ENTER THE DUNGEON</p>
+          <h2 id="mission-story-title" class="mission-story-title">THE AWAKENED GATE</h2>
+          <p id="mission-story-body" class="mission-story-body"></p>
+          <p id="mission-story-dialogue" class="mission-story-dialogue"></p>
+          <button id="mission-story-continue-btn" type="button" class="mission-story-btn">
+            APPROACH THE GATE
+          </button>
+        </div>
+      </section>
+
+      <!-- In-Game ESC Pause Menu Overlay -->
+      <section
+        id="pause-menu-overlay"
+        class="pause-menu-overlay"
+        aria-label="Game Paused"
+        aria-hidden="true"
+        hidden
+      >
+        <div class="pause-menu-card" role="dialog" aria-modal="true" aria-labelledby="pause-menu-title">
+          <p id="pause-menu-mission-tag" class="pause-menu-tag">THE LAST SYSTEM // PAUSED</p>
+          <h2 id="pause-menu-title" class="pause-menu-title">SYSTEM PAUSED</h2>
+          <p class="pause-menu-sub">Progress and completed missions remain safely stored.</p>
+          <div class="pause-menu-actions">
+            <button id="pause-resume-btn" type="button" class="briefing-start-btn pause-menu-btn">
+              RESUME [ESC]
+            </button>
+            <button id="pause-restart-btn" type="button" class="mission-nav-btn pause-menu-btn">
+              RESTART MISSION
+            </button>
+            <button id="pause-menu-btn" type="button" class="mission-nav-btn pause-menu-btn">
+              MAIN MENU
+            </button>
+            <button id="pause-end-session-btn" type="button" class="mission-nav-btn pause-menu-btn">
+              END SESSION
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission Result Overlay (Completed / Failed) -->
+      <section
+        id="mission-result-overlay"
+        class="mission-result-overlay"
+        aria-label="Mission Result"
+        aria-hidden="true"
+      >
+        <div class="mission-result-card">
+          <p id="mission-result-badge" class="mission-result-badge">MISSION 01</p>
+          <h2 id="mission-result-title" class="mission-result-title">MISSION COMPLETED</h2>
+          <p id="mission-result-subtitle" class="mission-result-subtitle"></p>
+          <p id="mission-result-detail" class="mission-result-detail" hidden></p>
+
+          <div class="mission-result-actions">
+            <button id="mission-result-next-btn" type="button" class="briefing-start-btn" hidden>
+              NEXT MISSION →
+            </button>
+            <button id="mission-result-explore-btn" type="button" class="briefing-start-btn" hidden>
+              APPROACH THE PORTAL
+            </button>
+            <button id="mission-result-retry-btn" type="button" class="mission-nav-btn mission-result-retry-btn">
+              RETRY
+            </button>
+            <button id="mission-result-return-btn" type="button" class="mission-nav-btn">
+              RETURN TO MISSIONS
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Post-Boss Mission Python Challenge Gate Modal (reuses shared Python editor styles & sandbox) -->
+      <div
+        id="mission-py-modal"
+        class="py-modal py-modal--standalone"
+        aria-label="Mission Python Challenge Gate"
+        aria-hidden="true"
+        hidden
+      >
+        <div class="py-modal__card" role="dialog" aria-modal="true" aria-labelledby="mission-py-chal-title"></div>
+      </div>
+
+      <!-- Lightweight Cinematic Caption Overlay (Return-to-City Portal Shutdown & Citizen Celebration) -->
+      <div id="ending-cinematic-hud" class="ending-cinematic-hud" aria-live="polite" hidden>
+        <div class="ending-cinematic-caption">
+          <span id="ending-cinematic-kicker" class="ending-cinematic-kicker">MISSION 05 COMPLETE</span>
+          <strong id="ending-cinematic-title" class="ending-cinematic-title">THE PORTAL COLLAPSES</strong>
+          <p id="ending-cinematic-sub" class="ending-cinematic-sub">Returning to the city where the invasion began.</p>
+        </div>
+        <button id="ending-cinematic-skip-btn" type="button" class="ending-cinematic-skip-btn">SKIP TO CREDITS →</button>
+      </div>
+
+      <!-- Final Campaign Ending & Credits Screen (Mission 05 Victory Seal Completion) -->
+      <section
+        id="final-ending-overlay"
+        class="final-ending-overlay"
+        aria-label="Campaign Complete — THE LAST SYSTEM Restored"
+        aria-hidden="true"
+        hidden
+      >
+        <div class="final-ending-card" role="dialog" aria-modal="true" aria-labelledby="final-ending-title">
+          <p class="final-ending-kicker">ALL FOUR FRAGMENTS SYNCHRONIZED // CAMPAIGN COMPLETE</p>
+          <h1 id="final-ending-title" class="final-ending-title">THE LAST SYSTEM RESTORED</h1>
+          <p class="final-ending-epilogue">
+            With Malakor, the Ashen King vanquished and the four code fragments assembled inside the Royal Fortress
+            to trigger Portal Shutdown, the abyssal breach collapses across every realm. Humanity&rsquo;s lost architecture awakens once more.
+          </p>
+
+          <div class="final-ending-fragments" aria-label="Collected Code Fragments">
+            <span class="final-frag-pill">01 · Player Details</span>
+            <span class="final-frag-pill">02 · Mission Verification</span>
+            <span class="final-frag-pill">03 · Energy Calculation</span>
+            <span class="final-frag-pill">04 · Portal Shutdown</span>
+          </div>
+
+          <div class="final-ending-credits">
+            <p class="final-credits-heading">CHAMPIONS &amp; CREDITS</p>
+            <p class="final-credits-line">Hero Vanguard (Rusher) — Male Ranger &nbsp;·&nbsp; Arcane Support — Female Ranger</p>
+            <p class="final-credits-line">THE LAST SYSTEM — Original Three.js Action RPG &amp; Python Gate Adventure</p>
+            <div class="final-credits-progress" aria-hidden="true">
+              <div id="final-ending-credits-fill" class="final-credits-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="final-ending-actions">
+            <button id="final-ending-missions-btn" type="button" class="briefing-start-btn">
+              RETURN TO MISSIONS
+            </button>
+            <button id="final-ending-title-btn" type="button" class="mission-nav-btn">
+              TITLE SCREEN
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secret Marvel-Style Post-Credit Teaser Overlay -->
+      <div
+        id="post-credit-overlay"
+        class="post-credit-overlay"
+        aria-live="polite"
+        aria-hidden="true"
+        hidden
+      >
+        <div id="post-credit-blackout" class="post-credit-blackout" aria-hidden="true"></div>
+        <div id="post-credit-stage" class="post-credit-stage" hidden>
+          <p class="post-credit-line">
+            <span id="post-credit-text" class="post-credit-text"></span><span id="post-credit-cursor" class="post-credit-cursor" aria-hidden="true">|</span>
+          </p>
+        </div>
+        <button id="post-credit-skip-btn" type="button" class="post-credit-skip-btn">SKIP</button>
+      </div>
+
+      <!-- Magic Gate World Interaction Prompt & World Transition Fade -->
+      <div id="gate-prompt" class="gate-prompt" aria-hidden="true">
+        <span class="gate-prompt__key">E</span>
+        <span id="gate-prompt-label" class="gate-prompt__label">ENTER DUNGEON</span>
+      </div>
+      <div id="world-fade" class="world-fade" aria-hidden="true"></div>
+
+      <!-- Full-Screen Mission Launch & Portal Transition Loading Overlay -->
+      <section
+        id="mission-loading-screen"
+        class="mission-loading-screen"
+        aria-label="Mission Loading"
+        aria-hidden="true"
+      >
+        <div class="mission-loading-backdrop" aria-hidden="true"></div>
+        <div class="mission-loading-card" role="status" aria-live="polite">
+          <p class="mission-loading-brand">THE LAST SYSTEM</p>
+          <div id="loading-spinner-wrap" class="mission-loading-spinner-wrap" aria-hidden="true">
+            <div class="mission-loading-spinner"></div>
+            <div class="mission-loading-spinner-inner"></div>
+          </div>
+          <p id="loading-status-text" class="mission-loading-status">LOADING NEXT MISSION...</p>
+          <h2 id="loading-mission-title" class="mission-loading-title">MISSION 01 – CITY UNDER ATTACK</h2>
+          <p id="loading-step-detail" class="mission-loading-detail">Preparing world assets...</p>
+          <div id="loading-progress-track" class="mission-loading-progress-track is-indeterminate">
+            <div id="loading-progress-fill" class="mission-loading-progress-fill"></div>
+          </div>
+          <div id="loading-error-box" class="mission-loading-error" hidden>
+            <p id="loading-error-message" class="mission-loading-error-msg"></p>
+            <div class="mission-loading-error-actions">
+              <button id="loading-retry-btn" type="button" class="briefing-start-btn">RETRY</button>
+              <button id="loading-menu-btn" type="button" class="mission-nav-btn">RETURN TO MENU</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
