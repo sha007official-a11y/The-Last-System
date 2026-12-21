@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
 // Shared parsed OBJ/MTL template cache keyed by `${normalizedBase}::${baseName}`.
 // Raw template geometries live in cache so mission switches (e.g. M4 <-> M5 or replays)
@@ -47,7 +48,8 @@ function loadRawObjGroupCached(normalizedBase, baseName) {
  * @returns {Promise<{ templates: Record<string, THREE.Group>, disposables: Array<{ dispose?: () => void }> }>}
  */
 export async function loadUltimateObjCatalog(basePath, catalog, tuneMaterial = null) {
-  const normalizedBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  const resolvedBase = resolveAssetUrl(basePath);
+  const normalizedBase = resolvedBase.endsWith('/') ? resolvedBase : `${resolvedBase}/`;
   const disposables = [];
   const sharedPbrBySignature = new Map();
 

@@ -5,11 +5,13 @@
  * 3. Ultimate Modular Sci-Fi -> towering columns, statues, stasis pods, teleporters, lasers, royal chambers
  */
 
-export const SCIFI_MEGAKIT_GLTF_BASE = '/assets/dungeon/scifi-megakit/glTF/';
-export const SCIFI_MEGAKIT_TEX_BASE = '/assets/dungeon/scifi-megakit/Textures/';
+import { resolveAssetUrl } from './assetUrl.js';
 
-export const SCIFI_ESSENTIALS_GLTF_BASE = '/assets/scifi-essentials/glTF/';
-export const SCIFI_ESSENTIALS_TEX_BASE = '/assets/scifi-essentials/Textures/';
+export const SCIFI_MEGAKIT_GLTF_BASE = resolveAssetUrl('/assets/dungeon/scifi-megakit/glTF/');
+export const SCIFI_MEGAKIT_TEX_BASE = resolveAssetUrl('/assets/dungeon/scifi-megakit/Textures/');
+
+export const SCIFI_ESSENTIALS_GLTF_BASE = resolveAssetUrl('/assets/scifi-essentials/glTF/');
+export const SCIFI_ESSENTIALS_TEX_BASE = resolveAssetUrl('/assets/scifi-essentials/Textures/');
 export const SCIFI_ESSENTIALS_TEX_ALIASES = Object.freeze({
   T_Enemies_BaseColor_png: 'T_Enemies_BaseColor.png',
   'T_Enemies_BaseColor_png.png': 'T_Enemies_BaseColor.png',
@@ -18,7 +20,7 @@ export const SCIFI_ESSENTIALS_TEX_ALIASES = Object.freeze({
   'T_Trim_02_BaseColor_Red.png': 'T_Trim_02_BaseColor.png',
 });
 
-export const ULTIMATE_SCIFI_OBJ_BASE = '/assets/ultimate-scifi/OBJ/';
+export const ULTIMATE_SCIFI_OBJ_BASE = resolveAssetUrl('/assets/ultimate-scifi/OBJ/');
 
 export const MEGAKIT_SCIFI_FILES = Object.freeze({
   // Architectural walls & windows

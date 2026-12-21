@@ -1,7 +1,9 @@
 /**
  * Base URL for the extracted Quaternius Downtown City MegaKit glTF assets.
  */
-export const CITY_GLTF_BASE_PATH = '/assets/city-megakit/Exports/glTF (Godot)/';
+import { resolveAssetUrl } from './assetUrl.js';
+
+export const CITY_GLTF_BASE_PATH = resolveAssetUrl('/assets/city-megakit/Exports/glTF (Godot)/');
 
 /**
  * Curated catalog of city glTF asset keys used by THE LAST SYSTEM.

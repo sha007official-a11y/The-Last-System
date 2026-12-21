@@ -13,6 +13,7 @@ import {
   PYTHON_UPGRADE_CHALLENGES,
 } from '../data/pythonChallengesCatalog.js';
 import { runChallengeSubmission } from '../python/PythonSandbox.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
 /**
  * RPG Inventory, Equipment Inspector, Manual Evolution Confirmation & Python Challenge UI.
@@ -388,7 +389,7 @@ export class InventoryScreen {
         ${mageHpStr ? `<span class="inv-pill inv-pill--hp">${mageHpStr}</span>` : ''}
         ${ptsPill}
         <span class="inv-pill inv-pill--coins">
-          <img src="/assets/rpg-items/Icons/Coin.png" alt="" class="inv-pill__icon" />
+          <img src="${resolveAssetUrl('/assets/rpg-items/Icons/Coin.png')}" alt="" class="inv-pill__icon" />
           ${snap.coins} COINS
         </span>
       `;

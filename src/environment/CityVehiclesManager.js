@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
-const VEHICLES_BASE_PATH = '/assets/vehicles/';
+const VEHICLES_BASE_PATH = resolveAssetUrl('/assets/vehicles/');
 
 const VEHICLE_FILES = Object.freeze({
   Cop: 'Cop',

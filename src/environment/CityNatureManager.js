@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { AssetLoader } from '../engine/AssetLoader.js';
 import { isExpandedRoadSurface } from './CityExpansion.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
-const NATURE_BASE_PATH = '/assets/nature/';
+const NATURE_BASE_PATH = resolveAssetUrl('/assets/nature/');
 
 const NATURE_MODELS = Object.freeze({
   birchA: 'BirchTree_1.gltf',

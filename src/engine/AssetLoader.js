@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { CITY_GLTF_BASE_PATH } from '../assets/cityAssetCatalog.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
 // Share fetched binary/image assets across glTF models that reference common textures.
 THREE.Cache.enabled = true;
@@ -70,13 +71,17 @@ export class AssetLoader {
    * @param {{ textureResourcePath?: string, textureAliases?: Record<string, string> }} [options]
    */
   constructor(basePath = CITY_GLTF_BASE_PATH, { textureResourcePath = '', textureAliases = null } = {}) {
-    this._basePath = basePath;
-    this._textureResourcePath = textureResourcePath;
+    const resolvedBasePath = resolveAssetUrl(basePath);
+    const resolvedTextureResourcePath = textureResourcePath
+      ? resolveAssetUrl(textureResourcePath)
+      : '';
+    this._basePath = resolvedBasePath;
+    this._textureResourcePath = resolvedTextureResourcePath;
 
-    if (textureResourcePath) {
-      const normalizedTexBase = textureResourcePath.endsWith('/')
-        ? textureResourcePath
-        : `${textureResourcePath}/`;
+    if (resolvedTextureResourcePath) {
+      const normalizedTexBase = resolvedTextureResourcePath.endsWith('/')
+        ? resolvedTextureResourcePath
+        : `${resolvedTextureResourcePath}/`;
       const manager = new THREE.LoadingManager();
       manager.setURLModifier((url) => {
         if (/\.png($|\?)/i.test(url)) {
@@ -92,7 +97,7 @@ export class AssetLoader {
       this._loader = new GLTFLoader();
     }
 
-    this._loader.setPath(encodeURI(basePath));
+    this._loader.setPath(encodeURI(resolvedBasePath));
     this._absoluteLoader = null;
     this._cache = new Map();
     this._ownedTextures = new Set();
@@ -116,7 +121,9 @@ export class AssetLoader {
       let lastError = null;
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
         try {
-          const loader = filename.startsWith('/')
+          const isAbsoluteUrl =
+            filename.startsWith('/') || /^(?:https?:)?\/\//i.test(filename);
+          const loader = isAbsoluteUrl
             ? (this._absoluteLoader || (this._absoluteLoader = new GLTFLoader()))
             : this._loader;
           const gltf = await loader.loadAsync(encodedFile);

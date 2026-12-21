@@ -1,3 +1,5 @@
+import { resolveAssetUrl } from '../assets/assetUrl.js';
+
 export const MissionStatus = Object.freeze({
   LOCKED: 'LOCKED',
   AVAILABLE: 'AVAILABLE',
@@ -101,8 +103,8 @@ export const CAMPAIGN_MISSIONS = Object.freeze([
     description:
       'Defend the city from the sudden monster invasion. Protect civilians and defeat the invasion leader.',
     status: MissionStatus.AVAILABLE,
-    posterImage: '/assets/images/missions/mission-01-city-invasion.png',
-    briefingImage: '/assets/images/hero-poster.jpg',
+    posterImage: resolveAssetUrl('/assets/images/missions/mission-01-city-invasion.png'),
+    briefingImage: resolveAssetUrl('/assets/images/hero-poster.jpg'),
     imagePosition: '50% 42%',
     briefingPosition: '52% 28%',
     artVariant: 'city-breach',
@@ -130,8 +132,8 @@ export const CAMPAIGN_MISSIONS = Object.freeze([
     rewardPayload: null,
     description: 'Enter the mysterious Magic Gate and discover the dungeon beyond.',
     status: MissionStatus.LOCKED,
-    posterImage: '/assets/images/missions/mission-02-magic-gate.png',
-    briefingImage: '/assets/images/missions/mission-02-magic-gate.png',
+    posterImage: resolveAssetUrl('/assets/images/missions/mission-02-magic-gate.png'),
+    briefingImage: resolveAssetUrl('/assets/images/missions/mission-02-magic-gate.png'),
     imagePosition: '50% 38%',
     briefingPosition: '50% 34%',
     artVariant: 'magic-gate',
@@ -160,8 +162,8 @@ export const CAMPAIGN_MISSIONS = Object.freeze([
     description:
       'Explore the cursed open-world Dark Forest, push through its ruined village and ancient glades, and confront the forest overlord.',
     status: MissionStatus.LOCKED,
-    posterImage: '/assets/images/missions/mission-03-deeper-dungeon.png',
-    briefingImage: '/assets/images/missions/mission-03-deeper-dungeon.png',
+    posterImage: resolveAssetUrl('/assets/images/missions/mission-03-deeper-dungeon.png'),
+    briefingImage: resolveAssetUrl('/assets/images/missions/mission-03-deeper-dungeon.png'),
     imagePosition: '50% 40%',
     briefingPosition: '50% 36%',
     artVariant: 'abyss-ruins',
@@ -191,7 +193,7 @@ export const CAMPAIGN_MISSIONS = Object.freeze([
     rewardPayload: null,
     description: 'Discover the truth behind the Gate and the mysterious system.',
     status: MissionStatus.LOCKED,
-    posterImage: '/assets/images/missions/mission-04-secret-chamber.png',
+    posterImage: resolveAssetUrl('/assets/images/missions/mission-04-secret-chamber.png'),
     imagePosition: '50% 36%',
     artVariant: 'system-cipher',
     briefing: Object.freeze({
@@ -221,7 +223,7 @@ export const CAMPAIGN_MISSIONS = Object.freeze([
     rewardPayload: null,
     description: 'Storm the corrupted Royal Fortress across six battle sectors and defeat Malakor, the Ashen King.',
     status: MissionStatus.LOCKED,
-    posterImage: '/assets/images/missions/mission-05-null-architect.png',
+    posterImage: resolveAssetUrl('/assets/images/missions/mission-05-null-architect.png'),
     imagePosition: '50% 34%',
     artVariant: 'violet-eclipse',
   }),

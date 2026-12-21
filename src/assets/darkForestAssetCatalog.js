@@ -3,11 +3,13 @@
  * Reuses locally verified glTF/FBX models across Nature, Nature Rocks, Downtown City ruins,
  * and Ancient Sanctum stonework while keeping VRAM light via instancing and texture downscaling.
  */
-export const DARK_FOREST_NATURE_BASE_PATH = '/assets/nature/';
-export const DARK_FOREST_ROCKS_BASE_PATH = '/assets/nature/rocks/';
-export const DARK_FOREST_CITY_BASE_PATH = '/assets/city-megakit/Exports/glTF (Godot)/';
-export const DARK_FOREST_RUINS_GLTF_BASE_PATH = '/assets/dungeon/scifi-megakit/glTF/';
-export const DARK_FOREST_RUINS_TEX_BASE_PATH = '/assets/dungeon/scifi-megakit/Textures/';
+import { resolveAssetUrl } from './assetUrl.js';
+
+export const DARK_FOREST_NATURE_BASE_PATH = resolveAssetUrl('/assets/nature/');
+export const DARK_FOREST_ROCKS_BASE_PATH = resolveAssetUrl('/assets/nature/rocks/');
+export const DARK_FOREST_CITY_BASE_PATH = resolveAssetUrl('/assets/city-megakit/Exports/glTF (Godot)/');
+export const DARK_FOREST_RUINS_GLTF_BASE_PATH = resolveAssetUrl('/assets/dungeon/scifi-megakit/glTF/');
+export const DARK_FOREST_RUINS_TEX_BASE_PATH = resolveAssetUrl('/assets/dungeon/scifi-megakit/Textures/');
 
 export const DARK_FOREST_NATURE_FILES = Object.freeze({
   birchTree1: 'BirchTree_1.gltf',
@@ -46,7 +48,7 @@ export const DARK_FOREST_ROCK_FILES = Object.freeze({
   rock5: 'Rock_5.fbx',
 });
 
-export const DARK_FOREST_ROCK_TEXTURE_URL = '/assets/nature/rocks/Rocks.png';
+export const DARK_FOREST_ROCK_TEXTURE_URL = resolveAssetUrl('/assets/nature/rocks/Rocks.png');
 
 export const DARK_FOREST_VILLAGE_FILES = Object.freeze({
   abandonedCottage: 'Building_Small_1.gltf',

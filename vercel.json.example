@@ -8,7 +8,7 @@
     },
     {
       "source": "/assets/:folder(characters|city-megakit|dungeon|environment|images|monsters|nature|rpg-items|scifi-essentials|ultimate-scifi|vehicles)/:path*",
-      "destination": "https://REPLACE_WITH_CLOUDFLARE_R2_PUBLIC_DOMAIN/assets/:folder/:path*"
+      "destination": "https://sha007official-a11y.github.io/the-last-system-assets/:folder/:path*"
     },
     {
       "source": "/((?!api/|assets/).*)",
@@ -17,11 +17,20 @@
   ],
   "headers": [
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/:file([^/]+-[A-Za-z0-9_-]{8,}\\.(?:js|css))",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/:folder(characters|city-megakit|dungeon|environment|images|monsters|nature|rpg-items|scifi-essentials|ultimate-scifi|vehicles)/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, stale-while-revalidate=86400"
         }
       ]
     },

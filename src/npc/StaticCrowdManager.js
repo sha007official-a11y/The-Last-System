@@ -2,8 +2,9 @@ import * as THREE from 'three';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js';
 import { isInsideMagicGateRestrictedZone } from '../environment/MagicGateSecurity.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
-const CROWD_BASE_PATH = '/assets/characters/crowd/';
+const CROWD_BASE_PATH = resolveAssetUrl('/assets/characters/crowd/');
 
 const CROWD_SHIRT_PALETTE = [0x334155, 0x475569, 0x1e3a5f, 0x5b21b6, 0x7c2d12, 0x0f766e, 0x3f3f46];
 const CROWD_PANTS_PALETTE = [0x111827, 0x1e293b, 0x27272a, 0x2e1f18];

@@ -12,9 +12,11 @@
  *   not retargeted blindly.
  * - cyborg.glb: Static mesh (0 skins, 0 animations).
  */
+import { resolveAssetUrl } from './assetUrl.js';
+
 export const PROTAGONIST_ASSET = Object.freeze({
   id: 'male_ranger',
-  path: '/assets/characters/fantasy/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf',
+  path: resolveAssetUrl('/assets/characters/fantasy/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf'),
   rawHeightMeters: 1.825,
   targetHeightMeters: 1.82,
   forwardAxis: '+Z',
@@ -29,53 +31,53 @@ export const PROTAGONIST_ASSET = Object.freeze({
  */
 export const PROTAGONIST_ANIMATIONS = Object.freeze({
   IDLE: {
-    url: '/assets/characters/test/Male_Ranger_Idle_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Idle_Anim.glb'),
     clipName: 'Idle_InPlace',
   },
   WALK: {
-    url: '/assets/characters/test/Male_Ranger_Walk_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Walk_Anim.glb'),
     clipName: 'Walk_InPlace',
   },
   RUN: {
-    url: '/assets/characters/test/Male_Ranger_Run_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Run_Anim.glb'),
     clipName: 'Run_InPlace',
   },
   SPRINT: {
-    url: '/assets/characters/test/Male_Ranger_Sprint_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Sprint_Anim.glb'),
     clipName: 'Sprint_InPlace',
   },
   JUMP: {
-    url: '/assets/characters/test/Male_Ranger_Jump_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Jump_Anim.glb'),
     clipName: 'Jump_SkeletalOnly',
     subclip: { name: 'Jump_Takeoff', startFrame: 15.5, endFrame: 39.5, fps: 30 },
   },
   FALL: {
-    url: '/assets/characters/test/Male_Ranger_Fall_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Fall_Anim.glb'),
     clipName: 'Fall_InPlace',
   },
   LAND: {
-    url: '/assets/characters/test/Male_Ranger_Landing_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Landing_Anim.glb'),
     clipName: 'Landing',
     subclip: { name: 'Landing_Ground', startFrame: 11.5, endFrame: 52.5, fps: 30 },
   },
   SWORD_SLASH: {
-    url: '/assets/characters/test/Male_Ranger_Sword_Slash_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Sword_Slash_Anim.glb'),
     clipName: 'Sword_Slash',
   },
   GREAT_SWORD_SLASH: {
-    url: '/assets/characters/test/Male_Ranger_Great_Sword_Slash_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Great_Sword_Slash_Anim.glb'),
     clipName: 'Great_Sword_Slash',
   },
   SWORD_ATTACK: {
-    url: '/assets/characters/test/Male_Ranger_Sword_Attack_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Sword_Attack_Anim.glb'),
     clipName: 'Sword_Attack',
   },
   HIT_REACTION: {
-    url: '/assets/characters/test/Male_Ranger_Hit_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Hit_Anim.glb'),
     clipName: 'Hit_Reaction',
   },
   DYING: {
-    url: '/assets/characters/test/Male_Ranger_Dying_Anim.glb',
+    url: resolveAssetUrl('/assets/characters/test/Male_Ranger_Dying_Anim.glb'),
     clipName: 'Dying',
   },
 });
@@ -96,7 +98,7 @@ export const COMPANION_SLOTS = Object.freeze([
     slotLabel: 'Companion Slot 1',
     id: 'female_ranger',
     name: 'Female Ranger',
-    path: '/assets/characters/fantasy/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf',
+    path: resolveAssetUrl('/assets/characters/fantasy/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf'),
     rawHeightMeters: 1.76,
     targetHeightMeters: 1.74,
     groundOffsetY: 0.007,

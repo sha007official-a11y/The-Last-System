@@ -8,8 +8,10 @@
  *  - Currency & Chests: Coin, Chest_Closed, Chest_Open
  */
 
-export const RPG_ITEMS_OBJ_BASE = '/assets/rpg-items/OBJ/';
-export const RPG_ITEMS_ICON_BASE = '/assets/rpg-items/Icons/';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
+
+export const RPG_ITEMS_OBJ_BASE = resolveAssetUrl('/assets/rpg-items/OBJ/');
+export const RPG_ITEMS_ICON_BASE = resolveAssetUrl('/assets/rpg-items/Icons/');
 
 export const InventoryCategory = Object.freeze({
   WEAPONS: 'weapons',

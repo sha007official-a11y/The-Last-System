@@ -14,6 +14,7 @@ import {
   isUpgradeChallengeConfigured,
   PYTHON_UPGRADE_CHALLENGES,
 } from '../data/pythonChallengesCatalog.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
 export const INVENTORY_STORAGE_KEY = 'the_last_system_rpg_inventory_v1';
 
@@ -254,7 +255,7 @@ export class InventoryManager {
       {
         id: 'coins',
         name: 'Gold Coins',
-        icon: '/assets/rpg-items/Icons/Coin.png',
+        icon: resolveAssetUrl('/assets/rpg-items/Icons/Coin.png'),
         required: reqCoins,
         owned: this.coins,
         missing: missingCoins,

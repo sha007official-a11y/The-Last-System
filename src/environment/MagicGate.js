@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
-const MAGIC_GATE_FBX_URL = encodeURI('/assets/environment/magic-gate/source/Day 05 - Magic Gate optim2.fbx');
-const MAGIC_GATE_TEX_URL = encodeURI('/assets/environment/magic-gate/textures/rock gate baked.png');
+const MAGIC_GATE_FBX_URL = encodeURI(resolveAssetUrl('/assets/environment/magic-gate/source/Day 05 - Magic Gate optim2.fbx'));
+const MAGIC_GATE_TEX_URL = encodeURI(resolveAssetUrl('/assets/environment/magic-gate/textures/rock gate baked.png'));
 const EMPTY_IMAGE_DATA_URL =
   'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 

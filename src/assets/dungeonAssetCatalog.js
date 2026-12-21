@@ -2,8 +2,10 @@
  * Curated asset catalog for Dungeon Environment Phase 2 (Modular SciFi MegaKit [Standard]).
  * Keeps active texture & polygon footprint lightweight for Intel integrated graphics.
  */
-export const DUNGEON_GLTF_BASE_PATH = '/assets/dungeon/scifi-megakit/glTF/';
-export const DUNGEON_TEXTURES_BASE_PATH = '/assets/dungeon/scifi-megakit/Textures/';
+import { resolveAssetUrl } from './assetUrl.js';
+
+export const DUNGEON_GLTF_BASE_PATH = resolveAssetUrl('/assets/dungeon/scifi-megakit/glTF/');
+export const DUNGEON_TEXTURES_BASE_PATH = resolveAssetUrl('/assets/dungeon/scifi-megakit/Textures/');
 
 export const DUNGEON_ASSET_FILES = {
   // Floor & Platform Tiles (4x4 m modular grid)

@@ -1,3 +1,5 @@
+import { resolveAssetUrl } from '../assets/assetUrl.js';
+
 export const EnemySize = Object.freeze({
   Small: 0.75,
   Medium: 1.0,
@@ -144,7 +146,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   puglin: Object.freeze({
     archetype: 'puglin',
     name: 'Puglin Fiend',
-    modelUrl: '/assets/monsters/bestiary/Puglin.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Puglin.glb'),
     size: 'Small',
     baseHp: 60,
     scale: 1.08,
@@ -162,7 +164,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   imp: Object.freeze({
     archetype: 'imp',
     name: 'Void Imp',
-    modelUrl: '/assets/monsters/bestiary/Imp.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Imp.glb'),
     size: 'Medium',
     baseHp: 85,
     scale: 1.0,
@@ -180,7 +182,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   arcane_guardian: Object.freeze({
     archetype: 'arcane_guardian',
     name: 'Arcane Guardian',
-    modelUrl: '/assets/monsters/bestiary/Imp.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Imp.glb'),
     size: 'Large',
     baseHp: 180,
     scale: 1.52,
@@ -199,7 +201,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   forest_stalker: Object.freeze({
     archetype: 'forest_stalker',
     name: 'Forest Stalker',
-    modelUrl: '/assets/monsters/bestiary/Puglin.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Puglin.glb'),
     materialVariant: 'forestStalker',
     size: 'Small',
     baseHp: 82,
@@ -218,7 +220,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   forest_fiend: Object.freeze({
     archetype: 'forest_fiend',
     name: 'Blighted Fiend',
-    modelUrl: '/assets/monsters/bestiary/Imp.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Imp.glb'),
     materialVariant: 'forestFiend',
     size: 'Medium',
     baseHp: 112,
@@ -237,7 +239,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   briar_warden: Object.freeze({
     archetype: 'briar_warden',
     name: 'Briar Warden',
-    modelUrl: '/assets/monsters/bestiary/Imp.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Imp.glb'),
     materialVariant: 'briarWarden',
     size: 'Large',
     baseHp: 215,
@@ -257,7 +259,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   temple_stalker: Object.freeze({
     archetype: 'temple_stalker',
     name: 'Ruins Skirmisher',
-    modelUrl: '/assets/monsters/bestiary/Puglin.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Puglin.glb'),
     materialVariant: 'templeStalker',
     size: 'Small',
     baseHp: 94,
@@ -276,7 +278,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   temple_acolyte: Object.freeze({
     archetype: 'temple_acolyte',
     name: 'Sanctum Sentinel',
-    modelUrl: '/assets/monsters/bestiary/Imp.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Imp.glb'),
     materialVariant: 'templeAcolyte',
     size: 'Medium',
     baseHp: 132,
@@ -295,7 +297,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   temple_warden: Object.freeze({
     archetype: 'temple_warden',
     name: 'Cipher Warden',
-    modelUrl: '/assets/monsters/bestiary/Imp.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Imp.glb'),
     materialVariant: 'templeWarden',
     size: 'Large',
     baseHp: 245,
@@ -316,7 +318,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   fortress_goblin_raider: Object.freeze({
     archetype: 'fortress_goblin_raider',
     name: 'Goblin Raider',
-    modelUrl: '/assets/monsters/mission5/Goblin_Raider.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/mission5/Goblin_Raider.glb'),
     materialVariant: 'fortressEnemy',
     size: 'Small',
     baseHp: 112,
@@ -335,7 +337,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   fortress_orc_ravager: Object.freeze({
     archetype: 'fortress_orc_ravager',
     name: 'Orc Ravager',
-    modelUrl: '/assets/monsters/mission5/Orc_Ravager.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/mission5/Orc_Ravager.glb'),
     materialVariant: 'fortressEnemy',
     size: 'Medium',
     baseHp: 168,
@@ -354,7 +356,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   fortress_crimson_hornlord: Object.freeze({
     archetype: 'fortress_crimson_hornlord',
     name: 'Crimson Hornlord',
-    modelUrl: '/assets/monsters/mission5/Crimson_Hornlord.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/mission5/Crimson_Hornlord.glb'),
     materialVariant: 'fortressEnemy',
     size: 'Large',
     baseHp: 245,
@@ -373,7 +375,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   fortress_bloodhorn_tyrant: Object.freeze({
     archetype: 'fortress_bloodhorn_tyrant',
     name: 'Bloodhorn Tyrant',
-    modelUrl: '/assets/monsters/mission5/Bloodhorn_Tyrant.glb',
+    modelUrl: resolveAssetUrl('/assets/monsters/mission5/Bloodhorn_Tyrant.glb'),
     materialVariant: 'fortressElite',
     size: 'Large',
     baseHp: 340,

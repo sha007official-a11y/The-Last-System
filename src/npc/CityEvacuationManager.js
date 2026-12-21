@@ -2,9 +2,11 @@ import * as THREE from 'three';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { AssetLoader } from '../engine/AssetLoader.js';
 import { CivilianController, CivilianState } from './CivilianController.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
-const PEASANT_BASE_PATH =
-  '/assets/characters/fantasy/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/';
+const PEASANT_BASE_PATH = resolveAssetUrl(
+  '/assets/characters/fantasy/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/'
+);
 
 const CIVILIAN_MODELS = Object.freeze({
   male: {

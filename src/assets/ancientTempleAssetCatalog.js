@@ -3,11 +3,13 @@
  * Reuses locally verified architecture, stonework, masonry, and boulders from existing packs
  * with unified dark-stone / muted-bronze material re-theming and shared texture downscaling.
  */
-export const TEMPLE_MEGA_GLTF_BASE_PATH = '/assets/dungeon/scifi-megakit/glTF/';
-export const TEMPLE_MEGA_TEX_BASE_PATH = '/assets/dungeon/scifi-megakit/Textures/';
-export const TEMPLE_CITY_GLTF_BASE_PATH = '/assets/city-megakit/Exports/glTF (Godot)/';
-export const TEMPLE_ROCKS_BASE_PATH = '/assets/nature/rocks/';
-export const TEMPLE_ROCK_TEXTURE_URL = '/assets/nature/rocks/Rocks.png';
+import { resolveAssetUrl } from './assetUrl.js';
+
+export const TEMPLE_MEGA_GLTF_BASE_PATH = resolveAssetUrl('/assets/dungeon/scifi-megakit/glTF/');
+export const TEMPLE_MEGA_TEX_BASE_PATH = resolveAssetUrl('/assets/dungeon/scifi-megakit/Textures/');
+export const TEMPLE_CITY_GLTF_BASE_PATH = resolveAssetUrl('/assets/city-megakit/Exports/glTF (Godot)/');
+export const TEMPLE_ROCKS_BASE_PATH = resolveAssetUrl('/assets/nature/rocks/');
+export const TEMPLE_ROCK_TEXTURE_URL = resolveAssetUrl('/assets/nature/rocks/Rocks.png');
 
 export const TEMPLE_MEGA_FILES = Object.freeze({
   // Ancient stone-rethemed paving & steps (4x4m grid)

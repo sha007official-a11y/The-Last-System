@@ -1,3 +1,5 @@
+import { resolveAssetUrl } from '../assets/assetUrl.js';
+
 /**
  * Central configurable specification for the Mission 01 Invasion Leader boss encounter.
  * Note: This boss is the city invasion vanguard leader (Imp Overlord rig from Bestiary),
@@ -9,7 +11,7 @@ export const INVASION_LEADER_CONFIG = Object.freeze({
   materialVariant: 'invasionLeader',
   name: 'INVASION LEADER',
   subtitle: 'ABYSSAL VANGUARD OVERLORD',
-  modelUrl: '/assets/monsters/bestiary/Imp.glb',
+  modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Imp.glb'),
   level: 4,
   size: 'Boss',
   scale: 2.02,
@@ -113,7 +115,7 @@ export const DUNGEON_FINAL_BOSS_CONFIG = Object.freeze({
   materialVariant: 'dungeonBoss',
   name: 'ARCANE GUARDIAN',
   subtitle: 'ABYSSAL SANCTUM OVERLORD',
-  modelUrl: '/assets/monsters/bestiary/Imp.glb',
+  modelUrl: resolveAssetUrl('/assets/monsters/bestiary/Imp.glb'),
   level: 5,
   size: 'Boss',
   scale: 2.34,
@@ -216,7 +218,7 @@ export const FOREST_BOSS_CONFIG = Object.freeze({
   usesHybridForestAnimations: true,
   name: 'ELDER GROVE KEEPER',
   subtitle: 'CURSED FOREST OVERLORD',
-  modelUrl: '/assets/monsters/forest/arcane_guardian.glb',
+  modelUrl: resolveAssetUrl('/assets/monsters/forest/arcane_guardian.glb'),
   level: 6,
   size: 'Boss',
   scale: 1.85,
@@ -317,7 +319,7 @@ export const TEMPLE_BOSS_CONFIG = Object.freeze({
   usesNativeAnimations: true,
   name: 'SANCTUM ARCHITECT CONSTRUCT',
   subtitle: 'ORACLE CIPHER OVERLORD',
-  modelUrl: '/assets/monsters/forest/arcane_guardian.glb',
+  modelUrl: resolveAssetUrl('/assets/monsters/forest/arcane_guardian.glb'),
   level: 7,
   size: 'Boss',
   scale: 1.92,
@@ -418,7 +420,7 @@ export const FORTRESS_KING_BOSS_CONFIG = Object.freeze({
   isColossal: true,
   name: 'MALAKOR, THE ASHEN KING',
   subtitle: 'COLOSSAL SOVEREIGN OF THE ASHEN THRONE',
-  modelUrl: '/assets/monsters/mission5/Ember_Demon_King.glb',
+  modelUrl: resolveAssetUrl('/assets/monsters/mission5/Ember_Demon_King.glb'),
   level: 10,
   size: 'Boss',
   // Raw model ~2.00m -> 3.35x gives ~6.7m body / ~7.2m crowned apex (3.7x-4.0x Hero's 1.80m)

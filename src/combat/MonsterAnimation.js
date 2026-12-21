@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { resolveAssetUrl } from '../assets/assetUrl.js';
 
 export const MonsterAnimState = Object.freeze({
   IDLE: 'IDLE',
@@ -18,7 +19,7 @@ export const MonsterAnimState = Object.freeze({
 });
 
 export const UAL1_MONSTER_GLB_URL = encodeURI(
-  '/assets/monsters/ual-source/UAL1_Standard.glb'
+  resolveAssetUrl('/assets/monsters/ual-source/UAL1_Standard.glb')
 );
 
 const UAL1_SOURCE_CLIP_MAP = Object.freeze({
