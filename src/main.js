@@ -3224,9 +3224,12 @@ async function bootstrap() {
     if (teamProgressModal) teamProgressModal.hidden = true;
   });
 
+  // Do NOT interrupt the active session on pagehide: browsers fire pagehide on normal
+  // refreshes (F5 / reload), bfcache transitions, and tab switches. Send a best-effort
+  // heartbeat instead; explicit END SESSION, re-login, and session TTL manage termination.
   window.addEventListener('pagehide', () => {
     if (activeTeam && !_isEndingSession) {
-      TeamApiClient.interruptSessionBeacon();
+      TeamApiClient.heartbeatSessionBeacon();
     }
   });
 

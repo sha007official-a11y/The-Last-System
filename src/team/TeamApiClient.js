@@ -57,6 +57,23 @@ export const TeamApiClient = {
     });
   },
 
+  /**
+   * Best-effort pagehide activity beacon.
+   * Updates lastActivityAt WITHOUT interrupting the active session so normal
+   * browser reloads, bfcache transitions, and tab switches preserve login state.
+   */
+  heartbeatSessionBeacon() {
+    try {
+      if (typeof navigator?.sendBeacon === 'function') {
+        const blob = new Blob([JSON.stringify({})], { type: 'application/json' });
+        return navigator.sendBeacon(apiUrl('/api/team/session/heartbeat'), blob);
+      }
+    } catch {
+      // Ignore pagehide beacon failures
+    }
+    return false;
+  },
+
   endSession() {
     return requestJson('/api/team/session/end', {
       method: 'POST',
