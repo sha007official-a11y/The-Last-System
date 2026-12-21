@@ -4,6 +4,9 @@
   "description": "THE LAST SYSTEM - Dark fantasy action-adventure game foundation",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "dev:lan": "vite --host 0.0.0.0",
@@ -16,6 +19,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "three": "^0.187.0"
   },
   "devDependencies": {

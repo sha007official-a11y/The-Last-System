@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://REPLACE_WITH_RAILWAY_BACKEND_DOMAIN/api/:path*"
+      "destination": "/api/index"
     },
     {
       "source": "/assets/:folder(characters|city-megakit|dungeon|environment|images|monsters|nature|rpg-items|scifi-essentials|ultimate-scifi|vehicles)/:path*",
