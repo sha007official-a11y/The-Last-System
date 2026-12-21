@@ -3786,6 +3786,20 @@ async function bootstrap() {
   });
 
   window.addEventListener('keydown', (event) => {
+    if (
+      event.code === 'KeyO' &&
+      event.ctrlKey &&
+      !event.repeat &&
+      !event.metaKey &&
+      !event.altKey &&
+      !event.shiftKey &&
+      toggleDebugControlPanel
+    ) {
+      event.preventDefault();
+      toggleDebugControlPanel();
+      return;
+    }
+
     if (teamLoginScreen?.isVisible) return;
     const activeEl = document.activeElement;
     const activeTag = activeEl?.tagName;
@@ -3804,20 +3818,6 @@ async function bootstrap() {
       if (event.key === 'Escape' && !event.repeat) {
         missionChallengeModal.cancel();
       }
-      return;
-    }
-
-    if (
-      import.meta.env.DEV &&
-      event.code === 'KeyO' &&
-      !event.repeat &&
-      !event.ctrlKey &&
-      !event.metaKey &&
-      !event.altKey &&
-      toggleDebugControlPanel
-    ) {
-      event.preventDefault();
-      toggleDebugControlPanel();
       return;
     }
 
@@ -4207,9 +4207,9 @@ async function bootstrap() {
     requestAnimationFrame(pollTelemetry);
   }
 
-  // Controlled Developer Testing / Debug Control Panel (STRICTLY dev-only via import.meta.env.DEV;
-  // stripped completely from production builds). Toggle with [O]; opens visible when ?debugMissionTest=1.
-  if (import.meta.env.DEV) {
+  // Public Developer Testing / Debug Control Panel (available in dev and production builds).
+  // Hidden by default; toggle with [Ctrl+O] or open initially with ?debugMissionTest=1.
+  {
     const startOpen = new URLSearchParams(window.location.search).get('debugMissionTest') === '1';
     const bar = document.createElement('div');
     bar.id = 'debug-mission-bar';
@@ -4217,7 +4217,7 @@ async function bootstrap() {
     bar.setAttribute('aria-hidden', String(!startOpen));
     bar.hidden = !startOpen;
     bar.style.cssText =
-      `position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:95;display:${startOpen ? 'flex' : 'none'};flex-wrap:wrap;justify-content:center;max-width:96vw;gap:8px;align-items:center;padding:6px 10px;background:rgba(10,12,22,0.92);border:1px solid #60a5fa;border-radius:4px;font:600 11px/1.2 system-ui,sans-serif;color:#e2e8f0;`;
+      `position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:200;display:${startOpen ? 'flex' : 'none'};flex-wrap:wrap;justify-content:center;max-width:96vw;gap:8px;align-items:center;padding:6px 10px;background:rgba(10,12,22,0.92);border:1px solid #60a5fa;border-radius:4px;font:600 11px/1.2 system-ui,sans-serif;color:#e2e8f0;`;
     debugControlPanel = bar;
 
     const refreshDebugReadout = () => {
